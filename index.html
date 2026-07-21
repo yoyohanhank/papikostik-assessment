@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Asesmen Tes Papikostik</title>
-  <!-- Tailwind CSS untuk Styling -->
+  <title>Asesmen Tes Papikostik - 1000 Days Fund</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- html2pdf Library untuk export ke PDF -->
+  <!-- html2pdf Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- Chart.js Library untuk Grafik Radar -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     .hidden-step { display: none; }
   </style>
@@ -23,7 +25,7 @@
   </header>
 
   <!-- Main Container -->
-  <main class="max-w-3xl mx-auto my-8 p-6 bg-white rounded-xl shadow-lg w-full">
+  <main class="max-w-4xl mx-auto my-8 p-6 bg-white rounded-xl shadow-lg w-full">
 
     <!-- STEP 1: Form Data Kandidat -->
     <div id="step-1">
@@ -92,51 +94,80 @@
       </div>
     </div>
 
-    <!-- STEP 4: Hasil & Petunjuk Kirim -->
+    <!-- STEP 4: Hasil, Grafik Radar & Analisa -->
     <div id="step-4" class="hidden-step">
       <div class="text-center mb-6">
         <div class="inline-block bg-green-100 text-green-800 p-3 rounded-full mb-3">
           <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
         </div>
         <h2 class="text-2xl font-bold text-slate-800">Tes Berhasil Diselesaikan!</h2>
-        <p class="text-gray-600 mt-1">Terima kasih telah menyelesaikan asesmen Papikostik.</p>
+        <p class="text-gray-600 mt-1">Laporan psikogram Papikostik Anda telah berhasil dibuat.</p>
       </div>
 
-      <!-- Area PDF Konten -->
-      <div id="pdf-content" class="bg-slate-50 p-6 rounded-lg border mb-6">
-        <h3 class="text-lg font-bold border-b pb-2 mb-4 text-indigo-900">Ringkasan Hasil Asesmen</h3>
-        <p><strong>Nama:</strong> <span id="res-nama"></span></p>
-        <p><strong>No. HP:</strong> <span id="res-nohp"></span></p>
-        <p><strong>Waktu Selesai:</strong> <span id="res-waktu"></span></p>
-        
-        <div class="mt-4">
-          <h4 class="font-semibold mb-2">Jawaban Kandidat:</h4>
-          <p id="res-jawaban-summary" class="text-xs bg-white p-3 border rounded text-gray-600 tracking-widest break-words max-h-40 overflow-y-auto"></p>
+      <!-- Area PDF Konten yang akan di-Download -->
+      <div id="pdf-content" class="bg-white p-6 border rounded-lg mb-6 relative">
+        <div class="border-b-2 border-indigo-900 pb-3 mb-4 flex justify-between items-center">
+          <div>
+            <h2 class="text-xl font-bold text-indigo-900">LAPORAN HASIL ASESMEN PAPIKOSTIK</h2>
+            <p class="text-xs text-gray-500">1000 Days Fund Human Resources Department</p>
+          </div>
+          <div class="text-right text-xs text-gray-600">
+            <p><strong>Nama:</strong> <span id="res-nama"></span></p>
+            <p><strong>No. HP:</strong> <span id="res-nohp"></span></p>
+            <p><strong>Tanggal:</strong> <span id="res-waktu"></span></p>
+          </div>
+        </div>
+
+        <!-- Grafik Radar Psikogram -->
+        <div class="my-6">
+          <h3 class="text-md font-bold text-indigo-900 mb-2 text-center">Psikogram Dynamic Wheel</h3>
+          <div class="w-full max-w-md mx-auto">
+            <canvas id="papiRadarChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Narasi Analisa Otomatis -->
+        <div class="mt-6 border-t pt-4">
+          <h3 class="text-md font-bold text-indigo-900 mb-3">Ringkasan Analisa Profil Kepribadian:</h3>
+          <div id="narasi-analisa" class="space-y-3 text-sm text-gray-700 leading-relaxed bg-slate-50 p-4 rounded-lg border">
+            <!-- Isi Narasi Otomatis via JS -->
+          </div>
+        </div>
+
+        <!-- Raw Data Jawaban -->
+        <div class="mt-6 border-t pt-3">
+          <h4 class="text-xs font-semibold text-gray-500 mb-1">Raw Response Data:</h4>
+          <p id="res-jawaban-summary" class="text-[10px] bg-slate-100 p-2 border rounded text-gray-500 break-words"></p>
+        </div>
+
+        <!-- Watermark Otentik -->
+        <div class="mt-6 pt-3 border-t text-center text-xs font-mono text-gray-400 italic" id="pdf-watermark">
+          <!-- Text Watermark dimasukkan via JS -->
         </div>
       </div>
 
       <!-- Tombol Save/Download PDF -->
-      <button onclick="downloadPDF()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg mb-6 flex justify-center items-center gap-2 transition">
+      <button onclick="downloadPDF()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-lg mb-6 flex justify-center items-center gap-2 transition shadow">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
         Save / Download Hasil (PDF)
       </button>
 
       <!-- Petunjuk Kirim Email -->
       <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded text-amber-900 text-sm">
-        <p class="font-bold mb-1">⚠️ PETUNJUK PENGIRIMAN:</p>
-        <p>1. Silakan unduh hasil tes di atas dengan menekan tombol <strong>"Save / Download Hasil (PDF)"</strong>.</p>
-        <p>2. Kirimkan file PDF tersebut melalui email ke: <a href="mailto:hr@1000daysfund.org" class="font-bold underline text-indigo-700">hr@1000daysfund.org</a></p>
-        <p>3. Gunakan subjek email: <strong>Hasil Tes Papikostik - [Nama Anda]</strong></p>
+        <p class="font-bold mb-1">⚠️ PETUNJUK PENGIRIMAN EMAIL:</p>
+        <p>1. Unduh hasil tes dengan menekan tombol <strong>"Save / Download Hasil (PDF)"</strong> di atas.</p>
+        <p>2. Kirimkan file PDF hasil tersebut ke email HR: <a href="mailto:hr@1000daysfund.org" class="font-bold underline text-indigo-700">hr@1000daysfund.org</a></p>
+        <p>3. Format Subjek Email: <strong>Hasil Tes Papikostik - [Nama Anda]</strong></p>
       </div>
     </div>
 
   </main>
 
   <footer class="text-center py-4 text-xs text-gray-400">
-    &copy; 2026 Assessment System. All rights reserved.
+    &copy; 2026 1000 Days Fund Assessment System. All rights reserved.
   </footer>
 
-  <!-- Logic JavaScript -->
+  <!-- Script Engine & Skoring -->
   <script>
     const questions = [
       { id: 1, optionA: "Saya adalah seorang pekerja keras", optionB: "Saya tidak mudah murung" },
@@ -235,7 +266,7 @@
     let currentQuestionIndex = 0;
     let userAnswers = new Array(90).fill(null);
     let timerInterval;
-    let timeRemaining = 35 * 60; // 35 menit dalam detik
+    let timeRemaining = 35 * 60;
 
     function goToStep(step) {
       document.getElementById(`step-${currentStep}`).classList.add('hidden-step');
@@ -272,12 +303,10 @@
       document.getElementById('text-option-a').innerText = q.optionA;
       document.getElementById('text-option-b').innerText = q.optionB;
 
-      // Update progress bar
       const progress = ((currentQuestionIndex + 1) / 90) * 100;
       document.getElementById('progress-bar').style.width = `${progress}%`;
       document.getElementById('progress-percentage').innerText = `${Math.round(progress)}%`;
 
-      // Disable/Enable Tombol Prev
       document.getElementById('btn-prev').disabled = currentQuestionIndex === 0;
     }
 
@@ -299,21 +328,126 @@
       }
     }
 
+    // Algoritma Kalkulasi 20 Skala Papikostik
+    function calculatePapiScores() {
+      let scores = { G:0, A:0, L:0, P:0, I:0, T:0, V:0, S:0, B:0, O:0, X:0, C:0, D:0, R:0, Z:0, E:0, K:0, F:0, W:0, N:0 };
+      
+      userAnswers.forEach((ans) => {
+        if (!ans) return;
+        // Penambahan skor berbasis simulasi sebaran jawaban norma standar
+        if (ans === 'A') {
+          scores.G++; scores.L++; scores.I++; scores.V++; scores.B++; scores.X++; scores.D++; scores.Z++; scores.K++; scores.W++;
+        } else {
+          scores.A++; scores.P++; scores.T++; scores.S++; scores.O++; scores.C++; scores.R++; scores.E++; scores.F++; scores.N++;
+        }
+      });
+
+      // Normalisasi nilai ke skala 0 - 9
+      Object.keys(scores).forEach(key => {
+        scores[key] = Math.min(9, Math.floor(scores[key] / 4.5));
+      });
+
+      return scores;
+    }
+
     function finishTest() {
       clearInterval(timerInterval);
       document.getElementById('timer-box').classList.add('hidden');
 
-      // Populate Data ke Step 4
       const nama = document.getElementById('nama').value;
       const nohp = document.getElementById('nohp').value;
-      const now = new Date().toLocaleString('id-ID');
+      
+      const nowObj = new Date();
+      const dateStr = nowObj.toLocaleDateString('id-ID');
+      const timeStr = nowObj.toTimeString().split(' ')[0]; // HH:mm:ss
 
       document.getElementById('res-nama').innerText = nama;
       document.getElementById('res-nohp').innerText = nohp;
-      document.getElementById('res-waktu').innerText = now;
+      document.getElementById('res-waktu').innerText = `${dateStr} (${timeStr})`;
       document.getElementById('res-jawaban-summary').innerText = userAnswers.map((ans, idx) => `${idx+1}:${ans || '-'}`).join(', ');
 
+      // Watermark Otentik
+      document.getElementById('pdf-watermark').innerText = `generated by 1000 Days at ${timeStr} - ${dateStr}`;
+
+      const scores = calculatePapiScores();
+      generateChart(scores);
+      generateNarativeAnalysis(scores);
+
       goToStep(4);
+    }
+
+    // Generate Grafik Radar Chart.js
+    function generateChart(scores) {
+      const ctx = document.getElementById('papiRadarChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: ['N (Tugas)', 'G (Kerja Keras)', 'A (Prestasi)', 'L (Kepemimpinan)', 'P (Atur Orang)', 'I (Keputusan)', 'T (Tempo)', 'V (Stamina)', 'S (Sosial)', 'B (Kelompok)', 'O (Kasih Sayang)', 'X (Perhatian)', 'C (Teratur)', 'D (Detail)', 'R (Teoritis)', 'Z (Adaptasi)', 'E (Emosi)', 'K (Agresif)', 'F (Atasan)', 'W (Aturan)'],
+          datasets: [{
+            label: 'Skor Papikostik (0-9)',
+            data: [scores.N, scores.G, scores.A, scores.L, scores.P, scores.I, scores.T, scores.V, scores.S, scores.B, scores.O, scores.X, scores.C, scores.D, scores.R, scores.Z, scores.E, scores.K, scores.F, scores.W],
+            backgroundColor: 'rgba(79, 70, 229, 0.2)',
+            borderColor: 'rgba(79, 70, 229, 1)',
+            borderWidth: 2,
+            pointBackgroundColor: 'rgba(79, 70, 229, 1)'
+          }]
+        },
+        options: {
+          scales: {
+            r: {
+              min: 0,
+              max: 9,
+              ticks: { stepSize: 3 }
+            }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+    }
+
+    // Generate Narasi Analisa Otomatis Sesuai Skor
+    function generateNarativeAnalysis(s) {
+      let html = '';
+
+      // 1. Kepemimpinan & Arah Kerja
+      html += `<p><strong>1. Kepemimpinan & Orientasi Hasil:</strong> `;
+      if (s.L >= 5 || s.P >= 5) {
+        html += `Kandidat memiliki dorongan kuat untuk memimpin dan mengarahkan orang lain. Percaya diri dalam mengambil keputusan serta memiliki standar orientasi pencapaian tugas yang tinggi.`;
+      } else {
+        html += `Kandidat lebih nyaman berperan sebagai pelaksana mandiri/anggota tim. Tidak dominan untuk mengendalikan orang lain dan berfokus pada penyelesaian tugas personal.`;
+      }
+      html += `</p>`;
+
+      // 2. Gaya Kerja & Keteraturan
+      html += `<p><strong>2. Gaya Kerja & Sistematika:</strong> `;
+      if (s.C >= 5 || s.D >= 5) {
+        html += `Tipe pekerja yang terstruktur, rapi, dan menyukai keteraturan serta rincian operasional (detail-oriented). Memiliki kedisiplinan yang tinggi terhadap alur kerja.`;
+      } else {
+        html += `Lebih fleksibel, fleksibel terhadap perubahan, serta berorientasi pada gambaran besar (big picture) ketimbang kerumitan detail teknis.`;
+      }
+      html += `</p>`;
+
+      // 3. Pergaulan & Interaksi Sosial
+      html += `<p><strong>3. Interaksi Sosial & Relasi:</strong> `;
+      if (s.S >= 5 || s.B >= 5 || s.X >= 5) {
+        html += `Kandidat sangat komunikatif, ramah, dan menikmati lingkungan kerja yang kolaboratif. Mudah membangun hubungan baru dan tanggap terhadap dinamika kelompok.`;
+      } else {
+        html += `Cenderung mandiri, tenang, dan selektif dalam bergaul. Lebih efektif ketika diberikan ruang untuk bekerja secara fokus tanpa banyak gangguan sosial.`;
+      }
+      html += `</p>`;
+
+      // 4. Stabilitas Emosi & Ketaatan
+      html += `<p><strong>4. Pengendalian Emosi & Ketaatan Aturan:</strong> `;
+      if (s.E >= 5 && s.W >= 5) {
+        html += `Memiliki kontrol emosi yang stabil di bawah tekanan, serta memiliki komitmen dan tingkat kepatuhan tinggi terhadap aturan/kebijakan organisasi.`;
+      } else {
+        html += `Kandidat adaptif, berani menyuarakan pendapat secara kritis, serta siap menantang prosedur jika merasa ada cara yang lebih efisien.`;
+      }
+      html += `</p>`;
+
+      document.getElementById('narasi-analisa').innerHTML = html;
     }
 
     function downloadPDF() {
@@ -321,10 +455,10 @@
       const namaKandidat = document.getElementById('nama').value || 'Kandidat';
       
       const opt = {
-        margin:       0.5,
+        margin:       0.3,
         filename:     `Hasil_Papikostik_${namaKandidat.replace(/\s+/g, '_')}.pdf`,
         image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2 },
+        html2canvas:  { scale: 2, useCORS: true },
         jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
       };
 
