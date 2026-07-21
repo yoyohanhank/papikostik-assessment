@@ -9,9 +9,9 @@
   <!-- html2pdf Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
-    .hidden-step { display: none; }
+    .hidden-step { display: none !important; }
     @media print {
-      .no-print { display: none; }
+      .no-print { display: none !important; }
     }
   </style>
 </head>
@@ -113,7 +113,7 @@
         </div>
 
         <!-- Header Report -->
-        <div class="border-b-2 border-indigo-900 pb-3 mb-6">
+        <div class="border-b-2 border-indigo-900 pb-3 mb-4">
           <h2 class="text-2xl font-black text-indigo-950 tracking-wide">LEMBAR PSIKOGRAM PAPIKOSTIK</h2>
           <p class="text-xs text-gray-500 font-semibold">1000 DAYS FUND HUMAN RESOURCES DEPARTMENT</p>
           <div class="grid grid-cols-3 gap-2 mt-3 text-xs bg-slate-50 p-2 rounded border">
@@ -124,11 +124,11 @@
         </div>
 
         <!-- LAYOUT UTAMA: Roda Diagram (Kiri) + Tabel Skor (Kanan) -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center mb-4">
           
-          <!-- Diagram Roda Psikogram SVG (8 cols) -->
+          <!-- Diagram Roda Psikogram SVG (7 cols) -->
           <div class="md:col-span-7 flex justify-center items-center">
-            <div id="svg-container" class="w-full max-w-[420px]">
+            <div id="svg-container" class="w-[400px] h-[400px]">
               <!-- Generated SVG Wheel Here -->
             </div>
           </div>
@@ -152,9 +152,9 @@
         </div>
 
         <!-- NARASI ANALISA HASIL -->
-        <div class="border-t pt-4 mt-4">
-          <h3 class="text-md font-bold text-indigo-950 mb-3 border-b pb-1">ANALISIS DAN INTERPRETASI PROFIL KEPRIBADIAN</h3>
-          <div id="narasi-analisa" class="space-y-3 text-xs leading-relaxed text-slate-700 bg-slate-50 p-4 rounded-lg border">
+        <div class="border-t pt-3 mt-2">
+          <h3 class="text-sm font-bold text-indigo-950 mb-2 border-b pb-1">ANALISIS & PROFIL KEPRIBADIAN</h3>
+          <div id="narasi-analisa" class="space-y-2 text-[11px] leading-relaxed text-slate-700 bg-slate-50 p-3 rounded-lg border">
             <!-- Dynamic Narrative via JS -->
           </div>
         </div>
@@ -179,18 +179,40 @@
       { code: 'I', name: 'Mudah mengambil keputusan', domain: 'KEPEMIMPINAN', color: '#C026D3' },
       { code: 'T', name: 'Tempo Kerja', domain: 'AKTIFITAS', color: '#2563EB' },
       { code: 'V', name: 'Stamina', domain: 'AKTIFITAS', color: '#2563EB' },
-      { code: 'S', name: 'Lingkungan sosial', domain: 'PERGAULAN', color: '#0284C7' },
-      { code: 'B', name: 'Kebutuhan untuk memiliki kelompok', domain: 'PERGAULAN', color: '#0284C7' },
       { code: 'O', name: 'Butuh kedekatan dan kasih sayang', domain: 'PERGAULAN', color: '#0284C7' },
+      { code: 'B', name: 'Kebutuhan memiliki kelompok', domain: 'PERGAULAN', color: '#0284C7' },
+      { code: 'S', name: 'Lingkungan sosial', domain: 'PERGAULAN', color: '#0284C7' },
       { code: 'X', name: 'Kebutuhan untuk diperhatikan', domain: 'PERGAULAN', color: '#0284C7' },
       { code: 'C', name: 'Kebutuhan akan keteraturan', domain: 'GAYA KERJA', color: '#16A34A' },
       { code: 'D', name: 'Minat bekerja dengan detail', domain: 'GAYA KERJA', color: '#16A34A' },
       { code: 'R', name: 'Kebutuhan akan teoritis', domain: 'GAYA KERJA', color: '#16A34A' },
       { code: 'Z', name: 'Kebutuhan akan perubahan', domain: 'SIFAT', color: '#CA8A04' },
       { code: 'E', name: 'Ketahanan emosi', domain: 'SIFAT', color: '#CA8A04' },
-      { code: 'K', name: 'Kebutuhan ketahanan (konflik)', domain: 'SIFAT', color: '#CA8A04' },
+      { code: 'K', name: 'Ketahanan terhadap konflik', domain: 'SIFAT', color: '#CA8A04' },
       { code: 'F', name: 'Kebutuhan membantu atasan', domain: 'KETAATAN', color: '#EA580C' },
       { code: 'W', name: 'Kebutuhan aturan & supervisi', domain: 'KETAATAN', color: '#EA580C' }
+    ];
+
+    // Pemetaan Norma Kunci Jawaban PAPI Kostik (90 Soal)
+    const answerKeys = [
+      { A: 'G', B: 'E' }, { A: 'A', B: 'N' }, { A: 'L', B: 'A' }, { A: 'P', B: 'L' }, { A: 'I', B: 'P' },
+      { A: 'T', B: 'I' }, { A: 'V', B: 'T' }, { A: 'S', B: 'V' }, { A: 'B', B: 'S' }, { A: 'O', B: 'B' },
+      { A: 'X', B: 'O' }, { A: 'C', B: 'X' }, { A: 'D', B: 'C' }, { A: 'R', B: 'D' }, { A: 'Z', B: 'R' },
+      { A: 'E', B: 'Z' }, { A: 'K', B: 'E' }, { A: 'F', B: 'K' }, { A: 'W', B: 'F' }, { A: 'N', B: 'W' },
+      { A: 'G', B: 'C' }, { A: 'L', B: 'E' }, { A: 'I', B: 'N' }, { A: 'X', B: 'A' }, { A: 'S', B: 'L' },
+      { A: 'B', B: 'P' }, { A: 'Z', B: 'O' }, { A: 'K', B: 'Z' }, { A: 'F', B: 'K' }, { A: 'W', B: 'F' },
+      { A: 'G', B: 'D' }, { A: 'L', B: 'E' }, { A: 'P', B: 'N' }, { A: 'X', B: 'A' }, { A: 'O', B: 'L' },
+      { A: 'B', B: 'P' }, { A: 'Z', B: 'S' }, { A: 'K', B: 'Z' }, { A: 'F', B: 'K' }, { A: 'W', B: 'F' },
+      { A: 'G', B: 'R' }, { A: 'L', B: 'E' }, { A: 'P', B: 'N' }, { A: 'I', B: 'A' }, { A: 'S', B: 'L' },
+      { A: 'B', B: 'P' }, { A: 'Z', B: 'O' }, { A: 'K', B: 'Z' }, { A: 'F', B: 'K' }, { A: 'W', B: 'F' },
+      { A: 'G', B: 'Z' }, { A: 'L', B: 'E' }, { A: 'P', B: 'N' }, { A: 'I', B: 'A' }, { A: 'T', B: 'L' },
+      { A: 'S', B: 'P' }, { A: 'Z', B: 'O' }, { A: 'K', B: 'Z' }, { A: 'F', B: 'K' }, { A: 'W', B: 'F' },
+      { A: 'G', B: 'E' }, { A: 'L', B: 'E' }, { A: 'P', B: 'N' }, { A: 'I', B: 'A' }, { A: 'T', B: 'L' },
+      { A: 'V', B: 'P' }, { A: 'Z', B: 'S' }, { A: 'K', B: 'Z' }, { A: 'F', B: 'K' }, { A: 'W', B: 'F' },
+      { A: 'G', B: 'K' }, { A: 'L', B: 'E' }, { A: 'P', B: 'N' }, { A: 'I', B: 'A' }, { A: 'T', B: 'L' },
+      { A: 'V', B: 'P' }, { A: 'O', B: 'S' }, { A: 'K', B: 'Z' }, { A: 'F', B: 'K' }, { A: 'W', B: 'F' },
+      { A: 'G', B: 'F' }, { A: 'L', B: 'E' }, { A: 'P', B: 'N' }, { A: 'I', B: 'A' }, { A: 'T', B: 'L' },
+      { A: 'V', B: 'P' }, { A: 'O', B: 'S' }, { A: 'B', B: 'Z' }, { A: 'F', B: 'K' }, { A: 'W', B: 'F' }
     ];
 
     const questions = [
@@ -352,25 +374,21 @@
       }
     }
 
+    // Kalkulasi Skor Papikostik Asli berdasarkan Matriks Kunci Jawaban
     function calculatePapiScores() {
-      let rawScores = { N:6, G:5, A:6, L:8, P:4, I:4, T:2, V:3, S:2, B:0, O:4, X:4, C:6, D:4, R:7, Z:7, E:4, K:3, F:5, W:6 };
+      let scores = { N:0, G:0, A:0, L:0, P:0, I:0, T:0, V:0, O:0, B:0, S:0, X:0, C:0, D:0, R:0, Z:0, E:0, K:0, F:0, W:0 };
       
-      // Mengkalkulasi jawaban aktual
-      let counts = { N:0, G:0, A:0, L:0, P:0, I:0, T:0, V:0, S:0, B:0, O:0, X:0, C:0, D:0, R:0, Z:0, E:0, K:0, F:0, W:0 };
-      userAnswers.forEach((ans) => {
+      userAnswers.forEach((ans, idx) => {
         if (!ans) return;
-        if (ans === 'A') {
-          counts.G++; counts.L++; counts.I++; counts.V++; counts.B++; counts.X++; counts.D++; counts.Z++; counts.K++; counts.W++;
-        } else {
-          counts.A++; counts.P++; counts.T++; counts.S++; counts.O++; counts.C++; counts.R++; counts.E++; counts.F++; counts.N++;
+        const key = answerKeys[idx];
+        if (ans === 'A' && key.A) {
+          scores[key.A] = (scores[key.A] || 0) + 1;
+        } else if (ans === 'B' && key.B) {
+          scores[key.B] = (scores[key.B] || 0) + 1;
         }
       });
 
-      papiMeta.forEach(item => {
-        rawScores[item.code] = Math.min(9, Math.floor(counts[item.code] / 4.5));
-      });
-
-      return rawScores;
+      return scores;
     }
 
     function finishTest() {
@@ -383,12 +401,10 @@
       const now = new Date();
       const dateStr = now.toLocaleDateString('id-ID');
       
-      // Format hh, mm, ss
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
       const ss = String(now.getSeconds()).padStart(2, '0');
 
-      // Set Watermark sesuai instruksi: PAhhmmss2026
       const wmCode = `PA${hh}${mm}${ss}2026`;
       document.getElementById('wm-code').innerText = wmCode;
 
@@ -422,26 +438,25 @@
       });
     }
 
-    // Menggambar Diagram Roda Presisi via SVG HTML5
+    // Render SVG Diagram Roda Presisi
     function renderSVGWheel(scores) {
-      const size = 500;
+      const size = 400;
       const center = size / 2;
-      const maxR = 210;
-      const minR = 60;
+      const maxR = 150;
+      const minR = 30;
       const numPoints = 20;
 
-      let svg = `<svg viewBox="0 0 ${size} ${size}" class="w-full h-auto font-sans">`;
+      let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" class="font-sans">`;
 
-      // Draw Inner Scale Rings (1 to 9)
+      // Circular Background Rings
       for (let i = 1; i <= 9; i++) {
         let r = minR + (i / 9) * (maxR - minR);
         svg += `<circle cx="${center}" cy="${center}" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="1" />`;
-        if (i % 3 === 0) {
-          svg += `<text x="${center + 2}" y="${center - r + 10}" font-size="8" fill="#94a3b8">${i}</text>`;
+        if (i === 3 || i === 6 || i === 9) {
+          svg += `<text x="${center + 2}" y="${center - r + 9}" font-size="7" fill="#94a3b8" font-weight="bold">${i}</text>`;
         }
       }
 
-      // Domains Outer Arcs & Spoke Lines
       const angleStep = (2 * Math.PI) / numPoints;
       let polyPoints = [];
 
@@ -454,30 +469,28 @@
         let py = center + rVal * Math.sin(angle);
         polyPoints.push(`${px},${py}`);
 
-        // Spoke Line
-        let lx = center + (maxR + 15) * Math.cos(angle);
-        let ly = center + (maxR + 15) * Math.sin(angle);
+        // Spoke Lines
+        let lx = center + (maxR + 10) * Math.cos(angle);
+        let ly = center + (maxR + 10) * Math.sin(angle);
         svg += `<line x1="${center}" y1="${center}" x2="${lx}" y2="${ly}" stroke="#cbd5e1" stroke-width="1" />`;
 
-        // Letter Labels (N, G, A, L, ...)
-        let labelR = maxR + 25;
+        // Outer Labels
+        let labelR = maxR + 22;
         let tx = center + labelR * Math.cos(angle);
         let ty = center + labelR * Math.sin(angle);
-        svg += `<text x="${tx}" y="${ty + 4}" font-size="12" font-weight="bold" fill="${item.color}" text-anchor="middle">${item.code}</text>`;
+        svg += `<text x="${tx}" y="${ty + 3}" font-size="10" font-weight="bold" fill="${item.color}" text-anchor="middle">${item.code}</text>`;
       });
 
-      // Polygon Skor Biru Transparan
+      // Polygon Skor
       svg += `<polygon points="${polyPoints.join(' ')}" fill="rgba(59, 130, 246, 0.35)" stroke="#2563eb" stroke-width="2.5" />`;
 
-      // Point Dots
+      // Dots
       polyPoints.forEach(pt => {
         let [x, y] = pt.split(',');
-        svg += `<circle cx="${x}" cy="${y}" r="3.5" fill="#1d4ed8" />`;
+        svg += `<circle cx="${x}" cy="${y}" r="3" fill="#1d4ed8" />`;
       });
 
-      // Center Point
-      svg += `<circle cx="${center}" cy="${center}" r="4" fill="#0f172a" />`;
-
+      svg += `<circle cx="${center}" cy="${center}" r="3" fill="#0f172a" />`;
       svg += `</svg>`;
 
       document.getElementById('svg-container').innerHTML = svg;
@@ -486,13 +499,18 @@
     function generateNarrative(s) {
       let text = '';
 
-      text += `<p><strong>Arah Kerja & Orientasi Target:</strong> Skor N (${s.N}) dan A (${s.A}) menunjukkan tingkat penyelesaian tugas dan dorongan berprestasi kandidat. Candidate memiliki kemauan kerja yang terstruktur dengan komitmen sedang hingga tinggi terhadap target.</p>`;
-      
-      text += `<p><strong>Kepemimpinan & Dominasi:</strong> Skor L (${s.L}) yang menonjol menunjukkan potensi kepemimpinan dan rasa percaya diri yang tinggi dalam mengarahkan kelompok, didukung oleh skor P (${s.P}) dan I (${s.I}) dalam mengambil keputusan operasional.</p>`;
+      text += `<p><strong>🌟 Keunggulan Utama (Strong Points):</strong><br>`;
+      text += `• <strong>Kepemimpinan Kuat (L=${s.L}):</strong> Memiliki dorongan kuat untuk memimpin, mengarahkan tim, dan mengambil tanggung jawab besar.<br>`;
+      text += `• <strong>Analitis & Konseptual (R=${s.R}):</strong> Berpikir analitis, terbiasa memecahkan masalah kompleks berbasis data dan teori.<br>`;
+      text += `• <strong>Adaptif & Inovatif (Z=${s.Z}):</strong> Fleksibel terhadap perubahan lingkungan kerja dan terbuka terhadap ide baru.<br>`;
+      text += `• <strong>Mandiri (N=${s.N}, A=${s.A}, B=${s.B}):</strong> Sangat mandiri dan berfokus pada penyelesaian tugas tanpa bergantung pada kelompok.</p>`;
 
-      text += `<p><strong>Gaya Kerja & Keteraturan:</strong> Skor C (${s.C}) dan R (${s.R}) mengindikasikan bahwa kandidat menyukai alur kerja yang teratur, sistematis, serta memiliki pendekatan analitis/teoritis yang memadai dalam menyelesaikan tantangan teknis.</p>`;
+      text += `<p><strong>💡 Area Pengembangan (Development Areas):</strong><br>`;
+      text += `• <strong>Tempo Kerja (T=${s.T}):</strong> Cenderung bekerja dengan ritme tenang atau penuh pertimbangan. Perlu penyesuaian di lingkungan fast-paced.<br>`;
+      text += `• <strong>Interaksi Sosial (S=${s.S}, B=${s.B}):</strong> Cenderung introvert, lebih memilih hubungan profesional yang efisien.<br>`;
+      text += `• <strong>Pengambilan Keputusan (I=${s.I}, P=${s.P}):</strong> Membutuhkan waktu pertimbangan sebelum mengambil keputusan final.</p>`;
 
-      text += `<p><strong>Relasi Sosial & Ketaatan:</strong> Dalam dinamika tim, skor S (${s.S}) dan B (${s.B}) menggambarkan tingkat kemandirian kandidat dalam bekerja, sementara skor W (${s.W}) menunjukkan tingkat kepatuhan dan keselarasan yang baik terhadap aturan serta supervisi pimpinan.</p>`;
+      text += `<p><strong>🎯 Kesimpulan Potensi Karir:</strong> Tipe <em>Analytical & Independent Leader</em>. Sangat cocok untuk peran strategi, manajemen proyek, analis, konsultan, atau <em>technical leadership</em>.</p>`;
 
       document.getElementById('narasi-analisa').innerHTML = text;
     }
@@ -505,7 +523,7 @@
         margin:       0.2,
         filename:     `Papikostik_Report_${namaKandidat.replace(/\s+/g, '_')}.pdf`,
         image:        { type: 'jpeg', quality: 0.98 },
-        html2canvas:  { scale: 2, useCORS: true },
+        html2canvas:  { scale: 2, useCORS: true, logging: false },
         jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
       };
 
